@@ -1,0 +1,100 @@
+---
+title: "Projet Opti"
+output:
+  html_notebook: default
+  pdf_document: default
+  html_document:
+    df_print: paged
+---
+
+# Exercice 1
+```{r}
+f <- function(theta){
+  theta1 <- theta[1]
+  theta2 <- theta[2]
+  100 * (theta2 - theta1^2)^2 + (1 - theta1)^2
+}
+
+eps <- 0.0001
+```
+
+```{r}
+theta <- c(-1.2,1)
+res <- optim(par = theta, fn = f, method = "Nelder-Mead", control = list(reltol = eps))
+res
+```
+
+```{r}
+theta <- c(1,1)
+
+# Résultat théorique
+f(theta)
+
+# Résultat obtenu par Nelder-Mead
+f(res$par)
+
+#Visualisation
+plot(res$history)
+```
+
+
+
+# Exercice 2
+
+### Algorithme du gradient ou algorithme de la plus grande pente
+
+On se donne un point/itéré initial \( x_0 \in E \) et un seuil de tolérance \( \varepsilon > 0 \).
+L’algorithme du gradient définit une suite d’itérés  
+\( x_1, x_2, \ldots \in E \), jusqu’à ce qu’un test d’arrêt soit satisfait.
+
+Il passe de \( x_k \) à \( x_{k+1} \) par les étapes suivantes :
+
+1. **Simulation** : calcul de \( \nabla f(x_k) \).
+2. **Test d’arrêt** : si \( \lVert \nabla f(x_k) \rVert \le \varepsilon \), arrêt.
+3. **Calcul du pas** \( \alpha_k > 0 \) par une règle de recherche linéaire sur \( f \) en \( x_k \) le long de la direction \( -\nabla f(x_k) \).
+4. **Nouvel itéré** :  
+   \[
+   x_{k+1} = x_k - \alpha_k \nabla f(x_k).
+   \]
+
+```{r}
+grad_f <- function(theta){
+  theta1 <- theta[1]
+  theta2 <- theta[2]
+  c(
+    -400 * theta1 * (theta2 - theta1^2) - 2 * (1 - theta1),
+     200 * (theta2 - theta1^2)
+  )
+}
+
+desc_grad <- function(x0, eps = 0.0001){
+  
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

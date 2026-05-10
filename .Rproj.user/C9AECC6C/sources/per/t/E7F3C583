@@ -1,0 +1,32 @@
+{
+    "id": "E7F3C583",
+    "path": "D:/Cours/M1 DSMS/S1/Stat Bayesienne/Problème 12/Problème.Rmd",
+    "project_path": "Problème.Rmd",
+    "type": "r_markdown",
+    "hash": "662481715",
+    "contents": "",
+    "dirty": false,
+    "created": 1768947666785.0,
+    "source_on_save": false,
+    "relative_order": 1,
+    "properties": {
+        "chunk_output_type": "inline",
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "111,0",
+        "scrollLine": "104",
+        "rmdVisualMode": "false",
+        "rmdVisualWrapConfigured": "true",
+        "docOutlineVisible": "0",
+        "rmdVisualCollapsedChunks": "",
+        "rmdVisualModeLocation": "2185:1628"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1778364928,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1778364926776,
+    "read_only": false,
+    "read_only_alternatives": []
+}

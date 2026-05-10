@@ -1,0 +1,86 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBpbnN0YWxsLnBhY2thZ2VzKFwib3Blbnhsc3hcIilcbiMgaW5zdGFsbC5wYWNrYWdlcyhcIkJyYWRsZXlUZXJyeTJcIilcblxubGlicmFyeShvcGVueGxzeClcbmBgYCJ9 -->
+
+```r
+# install.packages(\"openxlsx\")
+# install.packages(\"BradleyTerry2\")
+
+library(openxlsx)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# install.packages(\"openxlsx\")
+# install.packages(\"BradleyTerry2\")
+
+library(openxlsx)
+```"
+"1","Avis : le package ‘openxlsx’ a été compilé avec la version R 4.4.3
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubGlicmFyeShnZ3Bsb3QyKVxuYGBgIn0= -->
+
+```r
+library(ggplot2)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+library(ggplot2)
+```"
+"1","Avis : le package ‘ggplot2’ a été compilé avec la version R 4.4.3
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubGlicmFyeShyZXNoYXBlMilcbmxpYnJhcnkoZHBseXIpXG5gYGAifQ== -->
+
+```r
+library(reshape2)
+library(dplyr)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+library(reshape2)
+library(dplyr)
+```"
+"1","
+Attachement du package : ‘dplyr’
+
+Les objets suivants sont masqués depuis ‘package:stats’:
+
+    filter, lag
+
+Les objets suivants sont masqués depuis ‘package:base’:
+
+    intersect, setdiff, setequal, union
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuZGF0YSA8LSByZWFkLnhsc3goXCJKUk8yMzAwNEFMTC54bHN4XCIsIHNoZWV0ID0gMilcbmRhdGEgPC0gc3Vic2V0KGRhdGEsIHNlbGVjdCA9IC1qb3VyKVxuaGVhZChkYXRhKVxuYGBgIn0= -->
+
+```r
+data <- read.xlsx(\"JRO23004ALL.xlsx\", sheet = 2)
+data <- subset(data, select = -jour)
+head(data)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+data <- read.xlsx(\"JRO23004ALL.xlsx\", sheet = 2)
+data <- subset(data, select = -jour)
+head(data)
+```"
+"1","
+<!-- rnb-frame-begin eyJtZXRhZGF0YSI6eyJjbGFzc2VzIjpbImRhdGEuZnJhbWUiXSwibnJvdyI6NiwibmNvbCI6MjUsInN1bW1hcnkiOnsiRGVzY3JpcHRpb24iOlsiZGYgWzYgw5cgMjVdIl19fSwicmRmIjoiSDRzSUFBQUFBQUFBQnMxVzIyN2FRQkJkcmcwbUpHbFNWVUdxcXJ5MFQ4WHkydVltVlFvbU9DcVZJWWc0VWQ0c0YxeGlsZGl1YlhwNTY2ZjFrL29GYVJlODY3QXJJNUdXcUZscE5iTm41c3pNRHJNV3c4NlZ4RjF4QUlBTXlHYlRJSk5ES3NoZDZLZVZCZ0FJQUNBRnNxQXdsOStRMHdGU3ltanZvWjNIaG54UDFicDlkVU1uT25ieDVKMmk2K3F3cTNMd29TRTZjKzdTbk5yamZ6L1FVWitMcjQ0R3d3NnMxU1hocU1JMWhVdEJnOExna1ZwWDFpNGlyK3JjcTVvVTQxRlk2ZHEzVGtSSmtFV3h1dkV6QUR2elBNZS93R0t0SzFsZUM0T3RMU3ozc0h5RzVlRUtIdkYvZ2VWclJyNmhlYTBheHQ5aWVZemxTVlJCcS9NemtxY3RtcmVOL2RhVWdPNS9pc2RLQmxhYlJCVmxHS3VDak5VMGxHUFhldHpldU94RDV0b3ZtZk1XYzkyN2N0WmRpV1duNEZyS0t2WjZDc09HbTJIL1ZlWEMvWlQvbXp2NnBRVThBU0JaSmp6QTVhd0YySGl2OUVWQmxCOEdvTFB0eTAxZWxocWlFQytSZkZpZ3hNc05DWklQelg2TnI4dXdXaGViWkRXSUJkYjRSbFZxSmxoV2N4SXNkR1VaS055My85Uy9oSnhqM2xnQkRsckdJS2YwdXoxRk0vcG5QWExOdHFKM2UycGZ4K2NTOWpqWEZmMkNnRThWYmVGaktJYldiYXVhcHJLR05tTW85aTk2NnZETTBOVnpFaVFiV2tHSTlUM1BEQUp6WWhuZTlmZkEvanl6U05HZUc5akVhV2ZrT29GcmpHWTNzNmxsS0lsb213UU1yUnN2d0ZFOTN4cGhmRGZ5Vmd4c291RTJBNWRJV2FpaU9DRUZrbnhGQWlveHhFMU0yekc4WUJJejd4RGlVMW9nekkwb2tIam1PalBmSW5VVnhtWm9HVXY5Mng3NHJ1ZjZvZTA2Y1pobHJNME1ROEYzdi9Ka0lFcG9wMzlFTHkvUFRzMW9paTZHcDRhQUhFcHY4aDk5eEVlblc0Ynl4UFhtT1JFcGZSQkZwTWdwbndGMlo4NjhrbkZsZEQxelBsVWdZODU0em1TZWN3RkZ1NFJsZmtrdlIxV2tmelBQSm04NUU5dUo1MmxxZnJDbUpQTFkra0tHQ1BWajBRN2U4MjJIZEpWRGFNQ0hibWdTQ2pkeXB3UlozQnpjL2dFRzAxNnFxUXNBQUE9PSJ9 -->
+
+<div data-pagedtable=\"false\">
+  <script data-pagedtable-source type=\"application/json\">
+{\"columns\":[{\"label\":[\"\"],\"name\":[\"_rn_\"],\"type\":[\"\"],\"align\":[\"left\"]},{\"label\":[\"ANIMAL_NOM\"],\"name\":[1],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"BATIMENT\"],\"name\":[2],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"ANIMAL_STATUT\"],\"name\":[3],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"ALIMENT_A_LIBELLE\"],\"name\":[4],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"ALIMENT_B_LIBELLE\"],\"name\":[5],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"NUMERO_TEST\"],\"name\":[6],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"test\"],\"name\":[7],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"passage_physique\"],\"name\":[8],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"posit\"],\"name\":[9],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"conso_cumule_A\"],\"name\":[10],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"conso_cumule_B\"],\"name\":[11],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"tempspassageprec\"],\"name\":[12],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"conso_A_passage\"],\"name\":[13],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"conso_B_passage\"],\"name\":[14],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"passage_que_A\"],\"name\":[15],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"passage_que_B\"],\"name\":[16],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"passage_A_B\"],\"name\":[17],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"gain_psg_A\"],\"name\":[18],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"gain_psg_B\"],\"name\":[19],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"gain_cumule_A\"],\"name\":[20],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"gain_cumule_B\"],\"name\":[21],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"Duree\"],\"name\":[22],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"date_test\"],\"name\":[23],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"Proportion_A\"],\"name\":[24],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"Proportion_B\"],\"name\":[25],\"type\":[\"chr\"],\"align\":[\"left\"]}],\"data\":[{\"1\":\"MELINE\",\"2\":\"CHATTERIE\\n1\",\"3\":\"Valid\",\"4\":\"2% PRD16730 -\\n90V0L10P\",\"5\":\"2% PRD16732 -\\n50V0L50P\",\"6\":\"C2304225\",\"7\":\"1\",\"8\":\"1\",\"9\":\"1\",\"10\":\"22.0\",\"11\":\"3.5\",\"12\":\".\",\"13\":\"22.0\",\"14\":\"3.5\",\"15\":\".\",\"16\":\".\",\"17\":\"1\",\"18\":\"1\",\"19\":\"0\",\"20\":\"1\",\"21\":\"0\",\"22\":\"16\",\"23\":\"18JAN2024\",\"24\":\"49.438200000000002\",\"25\":\"100\",\"_rn_\":\"1\"},{\"1\":\"MELINE\",\"2\":\"CHATTERIE\\n1\",\"3\":\"Valid\",\"4\":\"2% PRD16730 -\\n90V0L10P\",\"5\":\"2% PRD16732 -\\n50V0L50P\",\"6\":\"C2304225\",\"7\":\"1\",\"8\":\"2\",\"9\":\"3\",\"10\":\"28.0\",\"11\":\"3.5\",\"12\":\"159\",\"13\":\"6.0\",\"14\":\"0.0\",\"15\":\"1\",\"16\":\".\",\"17\":\".\",\"18\":\"1\",\"19\":\"0\",\"20\":\"1\",\"21\":\"0\",\"22\":\"2\",\"23\":\"18JAN2024\",\"24\":\"13.48315\",\"25\":\"0\",\"_rn_\":\"2\"},{\"1\":\"MELINE\",\"2\":\"CHATTERIE\\n1\",\"3\":\"Valid\",\"4\":\"2% PRD16730 -\\n90V0L10P\",\"5\":\"2% PRD16732 -\\n50V0L50P\",\"6\":\"C2304225\",\"7\":\"1\",\"8\":\"3\",\"9\":\"7\",\"10\":\"31.0\",\"11\":\"3.5\",\"12\":\"241\",\"13\":\"3.0\",\"14\":\"0.0\",\"15\":\"1\",\"16\":\".\",\"17\":\".\",\"18\":\"1\",\"19\":\"0\",\"20\":\"1\",\"21\":\"0\",\"22\":\"2\",\"23\":\"18JAN2024\",\"24\":\"6.7415729999999998\",\"25\":\"0\",\"_rn_\":\"3\"},{\"1\":\"MELINE\",\"2\":\"CHATTERIE\\n1\",\"3\":\"Valid\",\"4\":\"2% PRD16730 -\\n90V0L10P\",\"5\":\"2% PRD16732 -\\n50V0L50P\",\"6\":\"C2304225\",\"7\":\"1\",\"8\":\"4\",\"9\":\"11\",\"10\":\"38.5\",\"11\":\"3.5\",\"12\":\"204\",\"13\":\"7.5\",\"14\":\"0.0\",\"15\":\"1\",\"16\":\".\",\"17\":\".\",\"18\":\"1\",\"19\":\"0\",\"20\":\"1\",\"21\":\"0\",\"22\":\"2\",\"23\":\"18JAN2024\",\"24\":\"16.853929999999998\",\"25\":\"0\",\"_rn_\":\"4\"},{\"1\":\"MELINE\",\"2\":\"CHATTERIE\\n1\",\"3\":\"Valid\",\"4\":\"2% PRD16730 -\\n90V0L10P\",\"5\":\"2% PRD16732 -\\n50V0L50P\",\"6\":\"C2304225\",\"7\":\"1\",\"8\":\"5\",\"9\":\"11\",\"10\":\"41.5\",\"11\":\"3.5\",\"12\":\"14\",\"13\":\"3.0\",\"14\":\"0.0\",\"15\":\"1\",\"16\":\".\",\"17\":\".\",\"18\":\"1\",\"19\":\"0\",\"20\":\"1\",\"21\":\"0\",\"22\":\"1\",\"23\":\"18JAN2024\",\"24\":\"6.7415729999999998\",\"25\":\"0\",\"_rn_\":\"5\"},{\"1\":\"MELINE\",\"2\":\"CHATTERIE\\n1\",\"3\":\"Valid\",\"4\":\"2% PRD16730 -\\n90V0L10P\",\"5\":\"2% PRD16732 -\\n50V0L50P\",\"6\":\"C2304225\",\"7\":\"1\",\"8\":\"6\",\"9\":\"14\",\"10\":\"44.5\",\"11\":\"3.5\",\"12\":\"175\",\"13\":\"3.0\",\"14\":\"0.0\",\"15\":\"1\",\"16\":\".\",\"17\":\".\",\"18\":\"1\",\"19\":\"0\",\"20\":\"1\",\"21\":\"0\",\"22\":\"1\",\"23\":\"18JAN2024\",\"24\":\"6.7415729999999998\",\"25\":\"0\",\"_rn_\":\"6\"}],\"options\":{\"columns\":{\"min\":{},\"max\":[10],\"total\":[25]},\"rows\":{\"min\":[10],\"max\":[10],\"total\":[6]},\"pages\":{}}}
+  </script>
+</div>
+
+<!-- rnb-frame-end -->
+"

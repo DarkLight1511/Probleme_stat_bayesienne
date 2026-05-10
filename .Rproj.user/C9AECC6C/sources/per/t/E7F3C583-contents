@@ -1,0 +1,670 @@
+---
+title: "Problème"
+output:
+  pdf_document: default
+  html_document:
+    df_print: paged
+---
+
+# Problème 12 : Processus auto-excités et tremblements de terre
+
+Lors d’un tremblement de terre, on observe en général des secousses de forte intensité suivies de secousses moins fortes appelées *répliques*.
+
+Ce phénomène est modélisé en considérant que le nombre d’événements (secousses) $N(t)$ dans une fenêtre de temps de longueur $t$ est un processus stochastique dont l’intensité est donnée par :
+
+$$
+\lambda(t)
+=
+\mu
++
+K
+\sum_{t_i < t}
+e^{-\alpha (t - t_i)} e^{\beta (m_i - M)},
+\tag{1}
+$$
+
+où les $t_i$, $i = 1, 2, \ldots$ sont les dates d’occurrence des secousses, $m_i$ est la magnitude de la secousse $i$ survenue à $t_i$, $M$ est une constante (magnitude-seuil fixe et connue), $\mu$, $K$, $\alpha$, $\beta$ sont des paramètres inconnus à estimer.
+
+On rappelle l’expression générale de la **log-vraisemblance** pour un processus aléatoire d’intensité $\lambda(t;\theta)$ observé sur une fenêtre de temps $[0,T]$ :
+
+$$
+\log L(\theta)
+=
+\sum_{t_i < T} \log \lambda(t_i;\theta)
+-
+\int_0^T \lambda(t;\theta)\,dt.
+$$
+
+------------------------------------------------------------------------
+
+## 1. Écrire la log-vraisemblance pour une intensité de la forme (1).
+
+On a:
+
+$$
+l(\theta) = \log (L(\theta)) = \sum_{t_i \le T} \log \lambda(t_i,\theta) - \int_0^T \lambda(t,\theta)\,dt
+$$
+
+Le premier terme s'écrit:
+
+$$
+\sum_{t_i \le T} \log \lambda(t_i,\theta)
+=
+\sum_{t_i \le T}
+\log\!\left(
+\mu + K \sum_{t_j < t_i}
+e^{-\alpha (t_i - t_j)} e^{\beta (m_j - M)}
+\right).
+$$
+
+Le deuxième terme s'écrit:
+
+$$
+\int_0^T \lambda(t,\theta)\,dt
+=
+\int_0^T \mu\,dt
++
+K \sum_{t_i \le T} e^{\beta(m_i - M)}
+\int_{t_i}^T e^{-\alpha(t - t_i)}\,dt.
+$$
+
+Or:
+
+$$
+\int_{t_i}^T e^{-\alpha(t - t_i)}\,dt
+= \left[-\frac{e^{- \alpha (t - t_i)}}{\alpha}\right]^T _0= \frac{1}{\alpha} - \frac{e^{- \alpha (t - t_i)}}{\alpha}=
+\frac{1}{\alpha}\left(1 - e^{-\alpha (T - t_i)}\right).
+$$
+
+Ainsi:
+
+$$
+\int_0^T \lambda(t,\theta)\,dt
+=
+\mu T
++
+\frac{K}{\alpha}
+\sum_{t_i \le T}
+e^{\beta(m_i - M)}
+\left(1 - e^{-\alpha (T - t_i)}\right).
+$$
+
+Finalement,
+
+$$
+\ell(\theta)
+=
+\sum_{t_i \le T}
+\log\!\left(
+\mu + K \sum_{t_j < t_i}
+e^{-\alpha (t_i - t_j)} e^{\beta (m_j - M)}
+\right)
+-
+\mu T
+-
+\frac{K}{\alpha}
+\sum_{t_i \le T}
+e^{\beta(m_i - M)}
+\left(1 - e^{-\alpha (T - t_i)}\right).
+$$
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+## 2. Équations de vraisemblance
+
+On dérive la log-vraisemblance par rapport aux paramètres.
+
+• Dérivée par rapport à $\mu$:
+
+$$
+\frac{\partial \ell}{\partial \mu}
+=
+\sum_{t_i \le T} \frac{1}{\lambda(t_i)}
+- T
+= 0.
+$$
+
+• Dérivée par rapport à $K$:
+
+$$
+\frac{\partial \ell}{\partial K}
+=
+\sum_{t_i \le T}
+\frac{\sum_{t_j < t_i}
+e^{-\alpha (t_i - t_j)} e^{\beta (m_j - M)}}
+{\lambda(t_i)}
+-
+\frac{1}{\alpha}
+\sum_{t_i \le T}
+e^{\beta(m_i - M)}
+\left(1 - e^{-\alpha (T - t_i)}\right)
+= 0.
+$$
+
+• Dérivée par rapport à $\alpha$:
+
+$$
+\frac{\partial \ell}{\partial \alpha}
+=
+\sum_{t_i \le T}
+\frac{
+- K \sum_{t_j < t_i}
+(t_i - t_j)
+e^{-\alpha (t_i - t_j)} e^{\beta(m_j - M)}
+}
+{\lambda(t_i)}
+-
+\sum_{t_i \le T}
+e^{\beta(m_i - M)}
+\left[
+-\frac{K}{\alpha^2}
+\left(1 - e^{-\alpha (T - t_i)}\right)
++
+\frac{K}{\alpha}
+(T - t_i) e^{-\alpha (T - t_i)}
+\right]
+= 0.
+$$
+
+• Dérivée par rapport à $\beta$:
+
+$$
+\frac{\partial \ell}{\partial \beta}
+=
+\sum_{t_i \le T}
+\frac{
+K \sum_{t_j < t_i}
+(m_j - M)
+e^{-\alpha (t_i - t_j)} e^{\beta(m_j - M)}
+}
+{\lambda(t_i)}
+-
+\frac{K}{\alpha}
+\sum_{t_i \le T}
+(m_i - M)
+e^{\beta(m_i - M)}
+\left(1 - e^{-\alpha (T - t_i)}\right)
+= 0.
+$$
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+## 3. Estimateurs du maximum de vraisemblance
+
+Pour obtenir les estimateurs du maximum de vraisemblance de $\mu$, $K$, $\alpha$ et $\beta$, on cherche à maximiser les équations obtenus auparavant.
+
+Pour ce faire, nous allons nous aider de méthodes numériques afin d'optimiser les estimations, inspirés des cours d'optimisation et de GLM. Nous allons utiliser les méthodes BFGS, du gradient et Newton-Raphson
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+## 4 - Annalyse de données et estimations à partir de données
+
+### a) Analyse de données
+
+```{r}
+load("STAR_0.3-7/STAR/data/ShallowShocks.rda")
+head(ShallowShocks)
+```
+
+```{r}
+shocks <- ShallowShocks
+summary(shocks)
+```
+
+```{r}
+hist(shocks$magnitude, breaks = 20, main = "Distribution des magnitudes",
+     xlab = "Magnitude",
+     ylab = "Nombre cumulé de tremblements de terre")
+
+plot(shocks$year,
+     seq_along(shocks$year),
+     type = "l",
+     xlab = "Année",
+     ylab = "Nombre cumulé de tremblements de terre",
+     main = "Comptage d'évènements")
+```
+
+### b) Estimations
+
+```{r}
+m <- shocks$magnitude
+t <- shocks$Date
+T <- max(t)
+n <- nrow(shocks)
+M <- 3
+
+lambda_t <- function(i, theta) {
+  mu <- exp(theta[1])
+  K <- exp(theta[2])
+  alpha <- exp(theta[3])
+  beta <- exp(theta[4])  
+  
+  mu + K * sum(exp(-alpha * (t[i] - t[1:(i-1)])) * exp(beta * (m[1:(i-1)] - M)))
+}
+
+loglik <- function(theta, t, m, M, T) {
+  N  <- length(t)
+  
+  mu <- exp(theta[1])
+  K <- exp(theta[2])
+  alpha <- exp(theta[3])
+  beta <- exp(theta[4])    
+  
+  terme1 <- 0
+  for (i in 2:N) {
+    terme1 <- terme1 + log(lambda_t(i, theta))
+  }
+  terme2 <- -(mu * T) - (K / alpha) * sum(exp(beta * (m - M)) * (1 - exp(-alpha * (T - t))))
+  
+  return(terme1 + terme2)
+}
+```
+
+### Méthode de Broyden-Fletcher-Goldfarb-Shanno
+
+```{r}
+init <- log(c(mu = n/T, K = 0.1, alpha = 10, beta = 0.2)) 
+opt <- optim(par = init, fn = function(theta){-loglik(theta, t, m, M, T)}, method = "BFGS", hessian = TRUE)
+
+est <- exp(opt$par)
+est
+```
+
+### Méthode du gradient
+
+• Selon Wikipédia
+
+On se donne un point/itéré initial $x_0 \in E$ et un seuil de tolérance $\varepsilon \ge 0$. L'algorithme du gradient définit une suite d'itérés $x_1, x_2, \ldots \in E$, jusqu'à ce qu'un test d'arrêt soit satisfait. Il passe de $x_k$ à $x_{k+1}$ par les étapes suivantes.
+
+1.  **Simulation** : calcul de $\nabla f(x_k)$.
+2.  **Test d'arrêt** : si $\lVert \nabla f(x_k) \rVert \le \varepsilon$, arrêt.
+3.  **Calcul du pas** $\alpha_k > 0$ par une règle de recherche linéaire sur $f$ en $x_k$ le long de la direction $-\nabla f(x_k)$.
+4.  **Nouvel itéré** : $x_{k+1} = x_k - \alpha_k \nabla f(x_k)$.
+
+Nous allons pour simplifier omettre la troisième étape et utiliser un pas fixe (méthode du gradient à pas fixe)
+
+```{r}
+library(numDeriv)
+
+f <- function(theta) {
+  -loglik(theta, t, m, M, T)
+}
+
+grad_f <- function(theta) {
+  grad(f, theta)
+}
+
+gradient_method <- function(theta0, eps_grad = 1e-6, eps_theta = 1e-8, pas = 1e-4, maxit = 200) {
+  
+  theta <- theta0
+  #pb = txtProgressBar(min = 0, max = maxit, style = 3)
+  
+  for (k in 1:maxit) {
+    #setTxtProgressBar(pb, k)
+    g <- grad_f(theta)
+    
+    # Sécurité numérique
+    if (!all(is.finite(g))) {
+      warning("Gradient non fini, arrêt")
+      break
+    }
+    
+    # Test gradient
+    if (sqrt(sum(g^2)) <= eps_grad) {
+      cat("Arrêt : gradient petit (it =", k, ")\n")
+      break
+    }
+    
+    theta_new <- theta - pas * g
+    
+    # Test stagnation
+    if (sqrt(sum((theta_new - theta)^2)) <= eps_theta) {
+      cat("Arrêt : stagnation des itérés (it =", k, ")\n")
+      theta <- theta_new
+      break
+    }
+    
+    theta <- theta_new
+  }
+  #close(pb)
+  theta
+}
+```
+
+```{r}
+init <- log(c(mu = n / T, K = 0.1, alpha = 10, beta = 0.2))
+
+theta_chap_grad <- gradient_method(init)
+
+est_grad <- exp(theta_chap_grad)
+est_grad
+```
+
+### Méthode de Newton-Raphson
+
+```{r}
+grad_loglik <- function(theta, t, m, M, T) {
+  grad(function(th) loglik(th, t, m, M, T), theta)
+}
+
+hess_loglik <- function(theta, t, m, M, T) {
+  hessian(function(th) loglik(th, t, m, M, T), theta)
+}
+
+theta <- init
+tol <- 1e-6
+maxit <- 50
+
+#pb = txtProgressBar(min = 0, max = maxit, style = 3)
+
+for (k in 1:maxit) {
+  #setTxtProgressBar(pb, k)
+  g <- grad_loglik(theta, t, m, M, T)
+  H <- hess_loglik(theta, t, m, M, T)
+  
+  step <- solve(H, g)
+  gamma <- 0.5   # amortissement
+  
+  theta_new <- theta - gamma * step
+  
+  if (norm(theta_new - theta, type = "2") < tol) break
+  theta <- theta_new
+}
+#close(pb)
+
+est_newton <- exp(theta)
+est_newton
+
+```
+
+```{r}
+# Piste de recherches
+
+Newton_Raphson_logit <- function(X, y, n, seuil = 1e-8, nb_iter = 100) {
+
+  # initialisation
+  beta <- rep(0, ncol(X))
+  
+  for (i in 1:nb_iter) {
+    
+    eta <- X %*% beta
+    p <- 1 / (1 + exp(-eta))
+    
+    # gradient : X' (y - n p)
+    g <- t(X) %*% (y - n * p)
+    
+    # matrice de poids W = diag(n*p*(1-p))
+    w <- as.vector(n * p * (1 - p))
+    XW <- X * w
+    H <- - t(X) %*% XW  # Hessienne
+    
+    # mise à jour
+    delta <- solve(H, g)
+    beta_new <- beta - delta
+    
+    # critère de convergence
+    if (max(abs(beta_new - beta)) < seuil) {
+      return(list(beta = beta_new, iter = i))
+    }
+    
+    beta <- beta_new
+  }
+  
+  warning("Pas de convergence")
+  return(beta)
+}
+```
+
+Nos 3 méthodes donnent des estimateurs assez hétérogènes, il y a certainement des problèmes dans l'implémentation ou des problèmes de convergences. Les pistes de recherches ont porté sur les statégies de l'implémentation des codes.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+## 5. Approche bayésienne
+
+### a) Exprimons les lois a posteriori
+
+On suppose les lois a priori :
+
+$$
+\mu \sim \mathcal G(r_\mu,\lambda_\mu),\quad
+\alpha \sim \mathcal G(r_\alpha,\lambda_\alpha),\quad
+\beta \sim \mathcal G(r_\beta,\lambda_\beta).
+$$
+
+On note $\theta = (\mu,K,\alpha,\beta)$
+
+On pose $\mathcal D = \{ (t_1,m_1),(t_2,m_2), ...,(t_n,m_n) \}$ avec:
+
+• $t_i$ = date de la $i$-ème secousse, avec $i \in [1,n]$
+
+• $m_i$ = magnitude de la $i$-ème secousse, avec $i \in [1,n]$
+
+• $0 < t_1 < ... < t_n < T$
+
+La vraisemblance s'écrit alors :
+
+$$
+L(\theta \mid \mathcal D)
+=
+\exp(\ell(\theta))
+=
+\prod_{t_i \le T}
+\lambda(t_i,\theta)
+\exp\!\left(
+-\mu T
+-
+\frac{K}{\alpha}
+\sum_{t_i \le T}
+e^{\beta(m_i - M)}
+\left(1 - e^{-\alpha (T - t_i)}\right)
+\right).
+$$
+
+### Loi a posteriori de $\mu$
+
+$$
+p(\mu \mid \mathcal D)
+\propto
+L(\mathcal D \mid \mu)\,p(\mu)
+$$
+
+$$
+p(\mu \mid \mathcal D)
+\propto
+\prod_{t_i \le T}
+\left(
+\mu + K \sum_{t_j < t_i}
+e^{-\alpha(t_i - t_j)} e^{\beta(m_j - M)}
+\right)
+e^{-\mu T}
+\mu^{r_\mu - 1} e^{-\lambda_\mu \mu}
+\mathbf 1_{\mathbb R_+}(\mu).
+$$
+
+### Loi a posteriori de $\alpha$
+
+$$
+p(\alpha \mid \mathcal D)
+\propto
+L(\mathcal D \mid \alpha)\,p(\alpha)
+$$
+
+$$
+p(\alpha \mid \mathcal D)
+\propto
+\prod_{t_i \le T}
+\lambda(t_i,\theta)
+\exp\!\left(
+-\frac{K}{\alpha}
+\sum_{t_i \le T}
+e^{\beta(m_i - M)}
+\left(1 - e^{-\alpha (T - t_i)}\right)
+\right)
+\alpha^{r_\alpha - 1} e^{-\lambda_\alpha \alpha}.
+$$
+
+### Loi a posteriori de $\beta$
+
+$$
+p(\beta \mid \mathcal D)
+\propto
+L(\mathcal D \mid \beta)\,p(\beta)
+$$
+
+$$
+p(\beta \mid \mathcal D)
+\propto
+\prod_{t_i \le T}
+\lambda(t_i,\theta)
+\exp\!\left(
+-\frac{K}{\alpha}
+\sum_{t_i \le T}
+e^{\beta(m_i - M)}
+\left(1 - e^{-\alpha (T - t_i)}\right)
+\right)
+\beta^{r_\beta - 1} e^{-\lambda_\beta \beta}.
+$$
+
+On a pas de lois conjuguées.
+
+### b) Algorithme MCMC pour calculer des estimateurs de Bayes des paramètres
+
+Dans le cours de MCMC, nous avons étudié plusieurs méthodes pour obtenir des estimateurs.
+
+• Pour estimer $\mu$, on va utiliser la méthode d'**acceptation-rejet**. On a:
+
+$$
+p(\mu \mid \mathcal D)
+= \frac{
+\prod_{t_i \le T}
+\left(
+\mu + K \sum_{t_j < t_i}
+e^{-\alpha(t_i - t_j)} e^{\beta(m_j - M)}
+\right)
+e^{-\mu T}
+\mu^{r_\mu - 1} e^{-\lambda_\mu \mu}
+\mathbf 1_{\mathbb R_+}(\mu)}
+{\int_0^{+\infty} 
+\prod_{t_i \le T}
+\left(
+\mu + K \sum_{t_j < t_i}
+e^{-\alpha(t_i - t_j)} e^{\beta(m_j - M)}
+\right)
+e^{-\mu T}
+\mu^{r_\mu - 1} e^{-\lambda_\mu \mu}
+\mathbf d\mu}
+$$
+
+Puisque $\mu \sim \mathcal G(r_\mu,\lambda_\mu)$, alors on pose la densité:
+
+$$
+q(\mu) = \frac{\lambda_\mu ^{r_\mu}}{\Gamma(r_\mu)}\mu^{r_\mu-1}e^{-\lambda_\mu \mu}1_{\mathbb R_+}(\mu)
+$$
+
+On borne $\frac{p(\mu \mid \mathcal D)}{q(\mu)}$ par $M$:
+
+$$
+\frac{p(\mu \mid \mathcal D)}{q(\mu)} = \frac{
+\prod_{t_i \le T}
+\left(
+\mu + K \sum_{t_j < t_i}
+e^{-\alpha(t_i - t_j)} e^{\beta(m_j - M)}
+\right)
+e^{-\mu T}
+\mu^{r_\mu - 1} e^{-\lambda_\mu \mu}}
+{\int_0^{+\infty} 
+\prod_{t_i \le T}
+\left(
+\mu + K \sum_{t_j < t_i}
+e^{-\alpha(t_i - t_j)} e^{\beta(m_j - M)}
+\right)
+e^{-\mu T}
+\mu^{r_\mu - 1} e^{-\lambda_\mu \mu}
+\mathbf d\mu} 
+\times
+\frac{\Gamma(r_\mu) }{\lambda_\mu ^{r_\mu} \mu^{r_\mu-1}e^{-\lambda_\mu \mu}}
+1_{\mathbb R_+}(\mu)
+\leq M
+$$
+
+On applique la méthode d'**acceptation-rejet**:
+
+1.  Tirer une valeur $Y$ selon la densité $q(.)$
+2.  Calculer $\alpha(Y) = \frac{p(\mu \mid \mathcal D)}{Mq(\mu)}$
+3.  On tire $U$ selon une $\mathcal{U}[0,1]$ indépendante de $Y$
+4.  
+    -   Si $U \leq \alpha(Y)$ acceptation, on pose $X=Y$
+    -   Sinon, on recommence en 1.
+
+• Pour $\alpha$ et $\beta$:
+
+$$
+p(\alpha \mid \mathcal D)
+=
+\frac{
+\prod_{t_i \le T}
+\left(
+\mu + K \sum_{t_j < t_i}
+e^{-\alpha(t_i - t_j)} e^{\beta(m_j - M)}
+\right)
+\exp\!\left(
+-\mu T
+-
+\frac{K}{\alpha}
+\sum_{t_i \le T}
+e^{\beta(m_i - M)}
+\left(1 - e^{-\alpha (T - t_i)}\right)
+\right)
+\frac{\lambda_\alpha ^{r_\alpha}}{\Gamma(r_\alpha)}
+\alpha^{r_\alpha-1}e^{-\lambda_{\alpha}\alpha} 
+}{\int
+\prod_{t_i \le T}
+\left(
+\mu + K \sum_{t_j < t_i}
+e^{-\alpha(t_i - t_j)} e^{\beta(m_j - M)}
+\right)
+\exp\!\left(
+-\mu T
+-
+\frac{K}{\alpha}
+\sum_{t_i \le T}
+e^{\beta(m_i - M)}
+\left(1 - e^{-\alpha (T - t_i)}\right)
+\right)
+\frac{\lambda_\alpha ^{r_\alpha}}{\Gamma(r_\alpha)}
+\alpha^{r_\alpha-1}e^{-\lambda_{\alpha}\alpha}d\alpha
+}
+$$
+
+On voit que l'expression peut exploser, notamment par $\alpha ^{r_\alpha}$ quand $\alpha \to 0^+$ et $r_\alpha < 1$
+
+On ne peut donc pas majorer $\frac{p(\alpha \mid \mathcal D)}{q(\alpha)}$, avec $q(\alpha)$ la densité de la loi gamma, car $M \nless \infty$.
+
+On ne peut donc pas utiliser la méthode d'**acceptation-rejet** pour estimer $\alpha$ (de même pour $\beta$). Nous avons plusieurs autres méthodes à explorer:
+
+-   Échantillonneur de Gibbs, qui est impossible dans notre cas, car on ne sait pas simuler nos lois conditionnelles
+-   Algorithme de Metropolis-Hastings, qui semble être la bonne option.
+
+------------------------------------------------------------------------
+
+# Documentation et pistes de recherches:
+
+• Chapitre 4: Estimation - An introduction to generalized linear models / Annette J. Dobson.—2nd ed
+
+• Chapitre 7: Méthodes de descente - Analyse matricielle et optimisation / Université Paris-Saclay / Filipa Caetano
+
+• Méthodes de Monte Carlo / Université Bretagne-Sud / Pierre Gloaguen
+
+• <https://fr.wikipedia.org/wiki/Algorithme_du_gradient>
+
+• <https://fr.wikipedia.org/wiki/M%C3%A9thode_de_Broyden-Fletcher-Goldfarb-Shanno>
+
+------------------------------------------------------------------------

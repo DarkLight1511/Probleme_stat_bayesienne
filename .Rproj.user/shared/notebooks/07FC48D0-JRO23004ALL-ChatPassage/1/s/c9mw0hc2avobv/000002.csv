@@ -1,0 +1,37 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBCcmFkbGV5IFRlcnJ5IHN1ciBwYXJhbWV0cmVzIHBpIG5haWZcblxuIyBPbiB2YSBwcmVuZHJlIGxlcyB0YXV4IGRlIHZpY3RvaXJlcyBlbiBndWlzZSBkZSBwYXJhbcOodHJlcyBwaVxuXG5CVF9uYWlmIDwtIHdpbiAlPiUgc2VsZWN0KFByb2R1aXQsIFRhdXhfdmljdG9pcmUpICAgXG5CVF9uYWlmIDwtIEJUX25haWYgJT4lIHJlbmFtZShwaSA9IFRhdXhfdmljdG9pcmUpXG5cbkJUX25haWZcbmBgYCJ9 -->
+
+```r
+# Bradley Terry sur parametres pi naif
+
+# On va prendre les taux de victoires en guise de paramètres pi
+
+BT_naif <- win %>% select(Produit, Taux_victoire)   
+BT_naif <- BT_naif %>% rename(pi = Taux_victoire)
+
+BT_naif
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# Bradley Terry sur parametres pi naif
+
+# On va prendre les taux de victoires en guise de paramètres pi
+
+BT_naif <- win %>% select(Produit, Taux_victoire)   
+BT_naif <- BT_naif %>% rename(pi = Taux_victoire)
+
+BT_naif
+```"
+"1","
+<!-- rnb-frame-begin eyJtZXRhZGF0YSI6eyJjbGFzc2VzIjpbImRhdGEuZnJhbWUiXSwibnJvdyI6MTAsIm5jb2wiOjIsInN1bW1hcnkiOnsiRGVzY3JpcHRpb24iOlsiZGYgWzEwIMOXIDJdIl19fSwicmRmIjoiSDRzSUFBQUFBQUFBQmd0eWlURG1pdUJpWUdCZ1ptQmhZV0pnWmdVeUdWaERROXgwTFJnWWdBSU1ESXdNTEF5Y0lMb0NxRWdZeUFBSkNnQXhGMVJDekVoVklTREl4ZERNM05oQVFaZkwwaURNd01mUUlBQlQxaEFvYXhCbWlVUFdDQ2hyQ3RKcmlrM1dHS3pYRkllc0NWalczTURIR0p1c0tWRFdIR1F5UWxZY0lXc0dsRFV4RFRNeFJYSVdrclE1VU5ySU5NeklGTWxtSkdrTG9MU3hhWml4S1hiRExVSFNSbUhHUmo3RzVnRkFLVDVRdU5rL21LdTBPYlY2di8zMWlVYzZ3dG5hN1I5ejVqWmVVRHB2ZjYxNzBZdGRlajMydDBYZEo2OTZ1TkgreWFrZDdhcnI4K3p2M2NpY3FENHQzLzZCMGx5VEpWbTc3QjljK0hXcy9acUovU05HZjR0dnVsZlJJb28xTHpFM3RSZ2FTVXhRUWZhQW92eVUwc3dTS0plcElCTk5GMmRSZnJrZVRDY3ZTRWtEQXhod29SdWZuSk5ZRERNZUpzaVZrbGlTcUpkV0JOUVA1UDFEMDhLZVgxQ1NtWjhIMU1RRVNrQnNhSm9aaTlBRStFdnpRQzVKMFUzT0tNM0wxalZEazJZdXlFdUhPQXdvQkFHOFVEWVhFcHNKNGdxbS8xRHRiRkR0YktsNTZabDVxVER2NUNRbXBlYkFURTVKTFlNeStZRGhBUTRPdllLaXpEeFl1SEVCUll2MVN2SkxFbUZhdUpMemMyQWlZSjh6L0FNQXJ1T1FvMVVEQUFBPSJ9 -->
+
+<div data-pagedtable=\"false\">
+  <script data-pagedtable-source type=\"application/json\">
+{\"columns\":[{\"label\":[\"Produit\"],\"name\":[1],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"pi\"],\"name\":[2],\"type\":[\"dbl\"],\"align\":[\"right\"]}],\"data\":[{\"1\":\"2% PRD16730 -\\n90V0L10P\",\"2\":\"0.5191816\"},{\"1\":\"2% PRD16731 -\\n0V90L10P\",\"2\":\"0.3682720\"},{\"1\":\"2% PRD16732 -\\n50V0L50P\",\"2\":\"0.5949008\"},{\"1\":\"2% PRD16733 -\\n0V50L50P\",\"2\":\"0.3522727\"},{\"1\":\"2% PRD16734 -\\n0V70L30P\",\"2\":\"0.4231738\"},{\"1\":\"2% PRD16735 -\\n70V0L30P\",\"2\":\"0.6497462\"},{\"1\":\"2% PRD16736 -\\n45V45L10P\",\"2\":\"0.4819588\"},{\"1\":\"2% PRD16737 -\\n25V25L50P\",\"2\":\"0.5042254\"},{\"1\":\"2% PRD16738 -\\n35V35L30P\",\"2\":\"0.5255102\"},{\"1\":\"2% PRD16739 -\\n32V32L37P\",\"2\":\"0.5626598\"}],\"options\":{\"columns\":{\"min\":{},\"max\":[10],\"total\":[2]},\"rows\":{\"min\":[10],\"max\":[10],\"total\":[10]},\"pages\":{}}}
+  </script>
+</div>
+
+<!-- rnb-frame-end -->
+"

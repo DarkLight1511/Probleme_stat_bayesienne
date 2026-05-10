@@ -1,0 +1,104 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuYWxwaGEgPC0gMC4wNVxueiAgICAgPC0gcW5vcm0oMSAtIGFscGhhIC8gMikgICAjIDEuOTYgcG91ciBJQyDDoCA5NSVcblxubl9wcm9kIDwtIG5yb3coQlRfbmFpZilcblxuIyBNYXRyaWNlcyBkZSByw6lzdWx0YXRzXG5tYXRfUCAgICA8LSBtYXRyaXgoTkEsIG5fcHJvZCwgbl9wcm9kKSAgICMgUChpPmopIGVzdGltw6llXG5tYXRfbG93ICA8LSBtYXRyaXgoTkEsIG5fcHJvZCwgbl9wcm9kKSAgICMgYm9ybmUgaW5mw6lyaWV1cmUgSUNcbm1hdF9oaWdoIDwtIG1hdHJpeChOQSwgbl9wcm9kLCBuX3Byb2QpICAgIyBib3JuZSBzdXDDqXJpZXVyZSBJQ1xuXG5mb3IgKGkgaW4gc2VxX2xlbihuX3Byb2QpKSB7XG4gIGZvciAoaiBpbiBzZXFfbGVuKG5fcHJvZCkpIHtcbiAgICBpZiAoaSA9PSBqKSBuZXh0XG4gICAgXG4gICAgcGlfaSA8LSBCVF9uYWlmJHBpW2ldXG4gICAgcGlfaiA8LSBCVF9uYWlmJHBpW2pdXG4gICAgbmkgICA8LSB3aW4kQ29uZnJvbnRhdGlvbnNbd2luJFByb2R1aXQgPT0gQlRfbmFpZiRQcm9kdWl0W2ldXVxuICAgIG5qICAgPC0gd2luJENvbmZyb250YXRpb25zW3dpbiRQcm9kdWl0ID09IEJUX25haWYkUHJvZHVpdFtqXV1cbiAgICBcbiAgICAjIFZhcmlhbmNlIGRlIHBpX2kgZXQgcGlfaiAocHJvcG9ydGlvbiBiaW5vbWlhbGUpXG4gICAgdmFyX2kgPC0gcGlfaSAqICgxIC0gcGlfaSkgLyBuaVxuICAgIHZhcl9qIDwtIHBpX2ogKiAoMSAtIHBpX2opIC8gbmpcbiAgICBcbiAgICAjIFAoaT5qKVxuICAgIFBfaWogPC0gcGlfaSAvIChwaV9pICsgcGlfailcbiAgICBcbiAgICAjIETDqXJpdsOpZXMgcGFydGllbGxlc1xuICAgIGRQX2RwaSA8LSBwaV9qIC8gKHBpX2kgKyBwaV9qKV4yXG4gICAgZFBfZHBqIDwtIC1waV9pIC8gKHBpX2kgKyBwaV9qKV4yXG4gICAgXG4gICAgIyBWYXJpYW5jZSBkZSBQKGk+aikgcGFyIG3DqXRob2RlIGRlbHRhXG4gICAgdmFyX1AgPC0gZFBfZHBpXjIgKiB2YXJfaSArIGRQX2Rwal4yICogdmFyX2pcbiAgICBzZV9QICA8LSBzcXJ0KHZhcl9QKVxuICAgIFxuICAgIG1hdF9QW2ksIGpdICAgIDwtIFBfaWpcbiAgICBtYXRfbG93W2ksIGpdICA8LSBtYXgoMCwgUF9paiAtIHogKiBzZV9QKSAgICMgYm9ybmUgZW4gWzAsMV1cbiAgICBtYXRfaGlnaFtpLCBqXSA8LSBtaW4oMSwgUF9paiArIHogKiBzZV9QKVxuICB9XG59XG5cbnJvd25hbWVzKG1hdF9QKSA8LSByb3duYW1lcyhtYXRfbG93KSA8LSByb3duYW1lcyhtYXRfaGlnaCkgPC0gbm9tc1xuY29sbmFtZXMobWF0X1ApIDwtIGNvbG5hbWVzKG1hdF9sb3cpIDwtIGNvbG5hbWVzKG1hdF9oaWdoKSA8LSBub21zXG5cbiMgY2F0KFwiSUMgOTUlIGRlIFAoaT5qKSDigJQgYm9ybmUgaW5mw6lyaWV1cmUgOlxcblwiKVxuIyBwcmludChyb3VuZChtYXRfbG93LCAzKSlcbiMgY2F0KFwiXFxuSUMgOTUlIGRlIFAoaT5qKSDigJQgYm9ybmUgc3Vww6lyaWV1cmUgOlxcblwiKVxuIyBwcmludChyb3VuZChtYXRfaGlnaCwgMykpXG5gYGAifQ== -->
+
+```r
+alpha <- 0.05
+z     <- qnorm(1 - alpha / 2)   # 1.96 pour IC à 95%
+
+n_prod <- nrow(BT_naif)
+
+# Matrices de résultats
+mat_P    <- matrix(NA, n_prod, n_prod)   # P(i>j) estimée
+mat_low  <- matrix(NA, n_prod, n_prod)   # borne inférieure IC
+mat_high <- matrix(NA, n_prod, n_prod)   # borne supérieure IC
+
+for (i in seq_len(n_prod)) {
+  for (j in seq_len(n_prod)) {
+    if (i == j) next
+    
+    pi_i <- BT_naif$pi[i]
+    pi_j <- BT_naif$pi[j]
+    ni   <- win$Confrontations[win$Produit == BT_naif$Produit[i]]
+    nj   <- win$Confrontations[win$Produit == BT_naif$Produit[j]]
+    
+    # Variance de pi_i et pi_j (proportion binomiale)
+    var_i <- pi_i * (1 - pi_i) / ni
+    var_j <- pi_j * (1 - pi_j) / nj
+    
+    # P(i>j)
+    P_ij <- pi_i / (pi_i + pi_j)
+    
+    # Dérivées partielles
+    dP_dpi <- pi_j / (pi_i + pi_j)^2
+    dP_dpj <- -pi_i / (pi_i + pi_j)^2
+    
+    # Variance de P(i>j) par méthode delta
+    var_P <- dP_dpi^2 * var_i + dP_dpj^2 * var_j
+    se_P  <- sqrt(var_P)
+    
+    mat_P[i, j]    <- P_ij
+    mat_low[i, j]  <- max(0, P_ij - z * se_P)   # borne en [0,1]
+    mat_high[i, j] <- min(1, P_ij + z * se_P)
+  }
+}
+
+rownames(mat_P) <- rownames(mat_low) <- rownames(mat_high) <- noms
+colnames(mat_P) <- colnames(mat_low) <- colnames(mat_high) <- noms
+
+# cat(\"IC 95% de P(i>j) — borne inférieure :\n\")
+# print(round(mat_low, 3))
+# cat(\"\nIC 95% de P(i>j) — borne supérieure :\n\")
+# print(round(mat_high, 3))
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+alpha <- 0.05
+z     <- qnorm(1 - alpha / 2)   # 1.96 pour IC à 95%
+
+n_prod <- nrow(BT_naif)
+
+# Matrices de résultats
+mat_P    <- matrix(NA, n_prod, n_prod)   # P(i>j) estimée
+mat_low  <- matrix(NA, n_prod, n_prod)   # borne inférieure IC
+mat_high <- matrix(NA, n_prod, n_prod)   # borne supérieure IC
+
+for (i in seq_len(n_prod)) {
+  for (j in seq_len(n_prod)) {
+    if (i == j) next
+    
+    pi_i <- BT_naif$pi[i]
+    pi_j <- BT_naif$pi[j]
+    ni   <- win$Confrontations[win$Produit == BT_naif$Produit[i]]
+    nj   <- win$Confrontations[win$Produit == BT_naif$Produit[j]]
+    
+    # Variance de pi_i et pi_j (proportion binomiale)
+    var_i <- pi_i * (1 - pi_i) / ni
+    var_j <- pi_j * (1 - pi_j) / nj
+    
+    # P(i>j)
+    P_ij <- pi_i / (pi_i + pi_j)
+    
+    # Dérivées partielles
+    dP_dpi <- pi_j / (pi_i + pi_j)^2
+    dP_dpj <- -pi_i / (pi_i + pi_j)^2
+    
+    # Variance de P(i>j) par méthode delta
+    var_P <- dP_dpi^2 * var_i + dP_dpj^2 * var_j
+    se_P  <- sqrt(var_P)
+    
+    mat_P[i, j]    <- P_ij
+    mat_low[i, j]  <- max(0, P_ij - z * se_P)   # borne en [0,1]
+    mat_high[i, j] <- min(1, P_ij + z * se_P)
+  }
+}
+
+rownames(mat_P) <- rownames(mat_low) <- rownames(mat_high) <- noms
+colnames(mat_P) <- colnames(mat_low) <- colnames(mat_high) <- noms
+
+# cat(\"IC 95% de P(i>j) — borne inférieure :\n\")
+# print(round(mat_low, 3))
+# cat(\"\nIC 95% de P(i>j) — borne supérieure :\n\")
+# print(round(mat_high, 3))
+```"

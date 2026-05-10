@@ -1,0 +1,107 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucHJvZHVjdHMgPC0gc29ydCh1bmlxdWUoZGF0YSRBTElNRU5UX0FfTElCRUxMRSkpXG5cbiMgQWdyw6lnYXRpb24gcGFyIChhbmltYWwsIHBhaXJlLCB0ZXN0KVxuZ3JvdXBlZCA8LSBkYXRhICU+JVxuZ3JvdXBfYnkoQU5JTUFMX05PTSwgQUxJTUVOVF9BX0xJQkVMTEUsIEFMSU1FTlRfQl9MSUJFTExFLCBOVU1FUk9fVEVTVCkgJT4lXG5zdW1tYXJpc2UoXG50b3RhbF9BID0gc3VtKGNvbnNvX0FfcGFzc2FnZSwgbmEucm0gPSBUUlVFKSxcbnRvdGFsX0IgPSBzdW0oY29uc29fQl9wYXNzYWdlLCBuYS5ybSA9IFRSVUUpLFxuLmdyb3VwcyA9IFwiZHJvcFwiXG4pICU+JVxubXV0YXRlKFxud2luX0EgPSBhcy5pbnRlZ2VyKHRvdGFsX0EgPiB0b3RhbF9CKSxcbndpbl9CID0gYXMuaW50ZWdlcih0b3RhbF9CID4gdG90YWxfQSlcbilcbiMgVmlldyhncm91cGVkKVxuXG4jIEluaXRpYWxpc2F0aW9uIGQndW4gZGF0YS5mcmFtZSB2aWRlXG53aW4gPC0gZGF0YS5mcmFtZShcblByb2R1aXQgICAgICAgID0gY2hhcmFjdGVyKCksXG5WaWN0b2lyZXMgICAgICA9IGludGVnZXIoKSxcbkNvbmZyb250YXRpb25zID0gaW50ZWdlcigpLFxuVGF1eF92aWN0b2lyZSAgPSBudW1lcmljKClcbilcblxuIyBDb21wdGFnZSBuYWlmIGRlIG5vbWJyZSBkZSB2aWN0b2lyZXNcbmZvciAocCBpbiBwcm9kdWN0cykge1xuYXNfQSA8LSBncm91cGVkW2dyb3VwZWQkQUxJTUVOVF9BX0xJQkVMTEUgPT0gcCwgXVxuYXNfQiA8LSBncm91cGVkW2dyb3VwZWQkQUxJTUVOVF9CX0xJQkVMTEUgPT0gcCwgXVxuXG52aWN0b2lyZXMgICAgICA8LSBzdW0oYXNfQSR3aW5fQSkgKyBzdW0oYXNfQiR3aW5fQilcbmNvbmZyb250YXRpb25zIDwtIHN1bShhc19BJHdpbl9BICsgYXNfQSR3aW5fQikgKyBzdW0oYXNfQiR3aW5fQSArIGFzX0Ikd2luX0IpXG5cbndpbiA8LSByYmluZCh3aW4sIGRhdGEuZnJhbWUoXG5Qcm9kdWl0ICAgICAgICA9IHAsICAgICAgICAgICBcblZpY3RvaXJlcyAgICAgID0gdmljdG9pcmVzLFxuQ29uZnJvbnRhdGlvbnMgPSBjb25mcm9udGF0aW9ucyxcblRhdXhfdmljdG9pcmUgID0gdmljdG9pcmVzIC8gY29uZnJvbnRhdGlvbnNcbikpXG59XG5cbiMgVHJpIHBhciB0YXV4IGTDqWNyb2lzc2FudFxud2luX29yZCA8LSB3aW5bb3JkZXIoLXdpbiRUYXV4X3ZpY3RvaXJlKSwgXVxud2luX29yZFxuYGBgIn0= -->
+
+```r
+products <- sort(unique(data$ALIMENT_A_LIBELLE))
+
+# Agrégation par (animal, paire, test)
+grouped <- data %>%
+group_by(ANIMAL_NOM, ALIMENT_A_LIBELLE, ALIMENT_B_LIBELLE, NUMERO_TEST) %>%
+summarise(
+total_A = sum(conso_A_passage, na.rm = TRUE),
+total_B = sum(conso_B_passage, na.rm = TRUE),
+.groups = \"drop\"
+) %>%
+mutate(
+win_A = as.integer(total_A > total_B),
+win_B = as.integer(total_B > total_A)
+)
+# View(grouped)
+
+# Initialisation d'un data.frame vide
+win <- data.frame(
+Produit        = character(),
+Victoires      = integer(),
+Confrontations = integer(),
+Taux_victoire  = numeric()
+)
+
+# Comptage naif de nombre de victoires
+for (p in products) {
+as_A <- grouped[grouped$ALIMENT_A_LIBELLE == p, ]
+as_B <- grouped[grouped$ALIMENT_B_LIBELLE == p, ]
+
+victoires      <- sum(as_A$win_A) + sum(as_B$win_B)
+confrontations <- sum(as_A$win_A + as_A$win_B) + sum(as_B$win_A + as_B$win_B)
+
+win <- rbind(win, data.frame(
+Produit        = p,           
+Victoires      = victoires,
+Confrontations = confrontations,
+Taux_victoire  = victoires / confrontations
+))
+}
+
+# Tri par taux décroissant
+win_ord <- win[order(-win$Taux_victoire), ]
+win_ord
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+products <- sort(unique(data$ALIMENT_A_LIBELLE))
+
+# Agrégation par (animal, paire, test)
+grouped <- data %>%
+group_by(ANIMAL_NOM, ALIMENT_A_LIBELLE, ALIMENT_B_LIBELLE, NUMERO_TEST) %>%
+summarise(
+total_A = sum(conso_A_passage, na.rm = TRUE),
+total_B = sum(conso_B_passage, na.rm = TRUE),
+.groups = \"drop\"
+) %>%
+mutate(
+win_A = as.integer(total_A > total_B),
+win_B = as.integer(total_B > total_A)
+)
+# View(grouped)
+
+# Initialisation d'un data.frame vide
+win <- data.frame(
+Produit        = character(),
+Victoires      = integer(),
+Confrontations = integer(),
+Taux_victoire  = numeric()
+)
+
+# Comptage naif de nombre de victoires
+for (p in products) {
+as_A <- grouped[grouped$ALIMENT_A_LIBELLE == p, ]
+as_B <- grouped[grouped$ALIMENT_B_LIBELLE == p, ]
+
+victoires      <- sum(as_A$win_A) + sum(as_B$win_B)
+confrontations <- sum(as_A$win_A + as_A$win_B) + sum(as_B$win_A + as_B$win_B)
+
+win <- rbind(win, data.frame(
+Produit        = p,           
+Victoires      = victoires,
+Confrontations = confrontations,
+Taux_victoire  = victoires / confrontations
+))
+}
+
+# Tri par taux décroissant
+win_ord <- win[order(-win$Taux_victoire), ]
+win_ord
+```"
+"1","
+<!-- rnb-frame-begin eyJtZXRhZGF0YSI6eyJjbGFzc2VzIjpbImRhdGEuZnJhbWUiXSwibnJvdyI6MTAsIm5jb2wiOjQsInN1bW1hcnkiOnsiRGVzY3JpcHRpb24iOlsiZGYgWzEwIMOXIDRdIl19fSwicmRmIjoiSDRzSUFBQUFBQUFBQmd0eWlURG1pdUJpWUdCZ1ptQmhZV0pnWmdVeUdWaERROXgwTFJnWWdBSU1ESXdNTEF5Y0lMb0NxRWdZeUdBQllnRWc1b0pLaUJtcEtnUUV1UmlhbVJ1Ykt1aHltUnVFR2ZnWUd3Umd5aG9CWlUxQnNxWndXWEdFckNWUTF0Z296TmpJeDlnY2k3UUZTTm8wek5nVXU5a0dRR2xMa05tRzJNdzJCOG9hbVlZWm1XSzMyZ3dvYldJYVptS0twQnZKYkJPZ3RFR1lPUTVmR1lKbExRMnc2elVHeTVwQy9NekF3QXNPTjJDWUFzRWxJTDREeE9lQStEUVFid2JpM1VDOEFvaWJnTGdHU1gwWEVDY0NjVHNRZDBEcFpDQnVBZUplcUZ3Q1VDMGZTTDM5azFNNzJsWFg1OWsvNXN4dHZLQjAzdjRSbzcvRk45MnI5Zzh1L0RyV2ZzM0Uvc0ZjcGMycDFmdnRIeWpOTlZtU3RjdiszbzNNaWVyVDh1MXZpN3BQWHZWd28vMzFpVWM2d3RuYTdhOTFMM3F4UzY4SExTR3c1aVhtcGhaREV3RUxWSkE5b0NnL3BUU3pCTXJsRE10TUxzblBMQUtxZ3dqd09lZm5wUlhsNTVVa2xtVG01OEZFZVVNU1N5dml5NkJxMGV6aExNb3YxNFBaQlEwSUJqWndVb1d3d2FrU2lEbEE5b01jQnNSTWtBU0s2dURrbk1SaW1JTmhnbHdwaVNXSmVtbEZRUE9Cdkg5b1d0anpDeUR1WkdBU2h0cUtySm14Q0UyQXZ6UVA1TklVM2VTTTByeHNYUk0wYWVhQ3ZIU29veG1obUJkS2N5R3hvUTVuK2cvVnpnYlZ6cGFhbDU2Wmx3cnpUazVpVW1vT3pPU1UxREpZRUFQREN4eGNlZ1ZGbVhtd21PQUNpaGJybGVTWEpNSzBjQ1huNThCRXdENW4rQWNBZERMTXlRY0VBQUE9In0= -->
+
+<div data-pagedtable=\"false\">
+  <script data-pagedtable-source type=\"application/json\">
+{\"columns\":[{\"label\":[\"\"],\"name\":[\"_rn_\"],\"type\":[\"\"],\"align\":[\"left\"]},{\"label\":[\"Produit\"],\"name\":[1],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"Victoires\"],\"name\":[2],\"type\":[\"int\"],\"align\":[\"right\"]},{\"label\":[\"Confrontations\"],\"name\":[3],\"type\":[\"int\"],\"align\":[\"right\"]},{\"label\":[\"Taux_victoire\"],\"name\":[4],\"type\":[\"dbl\"],\"align\":[\"right\"]}],\"data\":[{\"1\":\"2% PRD16735 -\\n70V0L30P\",\"2\":\"256\",\"3\":\"394\",\"4\":\"0.6497462\",\"_rn_\":\"6\"},{\"1\":\"2% PRD16732 -\\n50V0L50P\",\"2\":\"210\",\"3\":\"353\",\"4\":\"0.5949008\",\"_rn_\":\"3\"},{\"1\":\"2% PRD16739 -\\n32V32L37P\",\"2\":\"220\",\"3\":\"391\",\"4\":\"0.5626598\",\"_rn_\":\"10\"},{\"1\":\"2% PRD16738 -\\n35V35L30P\",\"2\":\"206\",\"3\":\"392\",\"4\":\"0.5255102\",\"_rn_\":\"9\"},{\"1\":\"2% PRD16730 -\\n90V0L10P\",\"2\":\"203\",\"3\":\"391\",\"4\":\"0.5191816\",\"_rn_\":\"1\"},{\"1\":\"2% PRD16737 -\\n25V25L50P\",\"2\":\"179\",\"3\":\"355\",\"4\":\"0.5042254\",\"_rn_\":\"8\"},{\"1\":\"2% PRD16736 -\\n45V45L10P\",\"2\":\"187\",\"3\":\"388\",\"4\":\"0.4819588\",\"_rn_\":\"7\"},{\"1\":\"2% PRD16734 -\\n0V70L30P\",\"2\":\"168\",\"3\":\"397\",\"4\":\"0.4231738\",\"_rn_\":\"5\"},{\"1\":\"2% PRD16731 -\\n0V90L10P\",\"2\":\"130\",\"3\":\"353\",\"4\":\"0.3682720\",\"_rn_\":\"2\"},{\"1\":\"2% PRD16733 -\\n0V50L50P\",\"2\":\"124\",\"3\":\"352\",\"4\":\"0.3522727\",\"_rn_\":\"4\"}],\"options\":{\"columns\":{\"min\":{},\"max\":[10],\"total\":[4]},\"rows\":{\"min\":[10],\"max\":[10],\"total\":[10]},\"pages\":{}}}
+  </script>
+</div>
+
+<!-- rnb-frame-end -->
+"

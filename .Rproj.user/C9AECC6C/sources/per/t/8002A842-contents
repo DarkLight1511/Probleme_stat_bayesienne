@@ -1,0 +1,351 @@
+---
+title: "R Notebook"
+output: html_notebook
+editor_options: 
+  chunk_output_type: inline
+---
+
+```{r}
+# install.packages("openxlsx")
+# install.packages("BradleyTerry2")
+
+library(openxlsx)
+library(ggplot2)
+library(reshape2)
+library(dplyr)
+
+data <- read.xlsx("JRO23004ALL.xlsx", sheet = 2)
+data <- subset(data, select = -jour)
+head(data)
+```
+
+```{r}
+# Aliments testés
+products <- unique(data$ALIMENT_A_LIBELLE)
+products
+```
+
+```{r}
+### -------------------------------- VERSUS -------------------------------- ###
+prod_A <- NULL
+prod_B <- NULL
+
+for(i in 1:(length(products)-1)){
+  for(j in (i+1):length(products)){
+    
+    prod_A <- data$ALIMENT_A_LIBELLE == products[i]
+    prod_B <- data$ALIMENT_B_LIBELLE == products[j]
+    
+    subset_data <- data[prod_A & prod_B, ]
+    
+    if(nrow(subset_data) > 0){
+      
+      plot(cumsum(subset_data$conso_A_passage),
+           ylab = "Consommation",
+           xlab = "Nombre de passages",
+           main = paste(products[i], "VS", products[j]),
+           col = "blue",
+           type = "l",
+           lwd = 2)
+      
+      lines(cumsum(subset_data$conso_B_passage),
+            col = "firebrick1",
+            type = "l",
+            lwd = 2)
+      
+      legend("bottomright",
+             legend = c(products[i], products[j]),
+             col = c("blue", "firebrick1"),
+             lwd = 2,
+             cex = 0.8,
+             bty = "n",
+             y.intersp = 1.5)
+    }
+  }
+}
+```
+
+```{r}
+products <- sort(unique(data$ALIMENT_A_LIBELLE))
+
+# Agrégation par (animal, paire, test)
+grouped <- data %>%
+group_by(ANIMAL_NOM, ALIMENT_A_LIBELLE, ALIMENT_B_LIBELLE, NUMERO_TEST) %>%
+summarise(
+total_A = sum(conso_A_passage, na.rm = TRUE),
+total_B = sum(conso_B_passage, na.rm = TRUE),
+.groups = "drop"
+) %>%
+mutate(
+win_A = as.integer(total_A > total_B),
+win_B = as.integer(total_B > total_A)
+)
+# View(grouped)
+
+# Initialisation d'un data.frame vide
+win <- data.frame(
+Produit        = character(),
+Victoires      = integer(),
+Confrontations = integer(),
+Taux_victoire  = numeric()
+)
+
+# Comptage naif de nombre de victoires
+for (p in products) {
+as_A <- grouped[grouped$ALIMENT_A_LIBELLE == p, ]
+as_B <- grouped[grouped$ALIMENT_B_LIBELLE == p, ]
+
+victoires      <- sum(as_A$win_A) + sum(as_B$win_B)
+confrontations <- sum(as_A$win_A + as_A$win_B) + sum(as_B$win_A + as_B$win_B)
+
+win <- rbind(win, data.frame(
+Produit        = p,           
+Victoires      = victoires,
+Confrontations = confrontations,
+Taux_victoire  = victoires / confrontations
+))
+}
+
+# Tri par taux décroissant
+win_ord <- win[order(-win$Taux_victoire), ]
+win_ord
+```
+
+```{r}
+# Palette dégradée rouge → vert (10 couleurs, du moins bon au meilleur)
+couleurs <- c('firebrick','orangered','coral','orange','gold',
+              'yellow','yellowgreen','palegreen','springgreen','seagreen')
+
+# Ordre croissant pour barplot horizontal
+win_ord <- win[order(win$Taux_victoire), ]
+lettres <- c("A","B","C","D","E","F","G","H","I","J")
+
+# Légende : associer les lettres aux produits (ordre alphabétique des produits)
+produits_tries   <- sort(products)
+noms_courts      <- sub(".*- ", "", produits_tries)
+legende_txt      <- paste(lettres, "=", noms_courts)
+
+# Récupérer la lettre de chaque ligne de win_ord
+win_ord$Lettre <- lettres[match(win_ord$Produit, produits_tries)]
+
+par(mar = c(5, 4, 4, 16), xpd = TRUE)   # marge droite large pour la légende
+
+barplot(
+  win_ord$Taux_victoire,
+  names.arg = win_ord$Lettre,
+  horiz     = TRUE,
+  las       = 1,
+  col       = couleurs,
+  xlim      = c(0, 0.85),
+  xlab      = "Taux de victoire (Victoires / Confrontations)",
+  main      = "Taux de victoire brut par produit"
+)
+
+abline(v = 0.5, lty = 2, col = "gray")
+
+# Ajout des valeurs sur les barres
+text(
+  x      = win_ord$Taux_victoire + 0.02,
+  y      = (seq_along(win_ord$Taux_victoire) - 0.5) * 1.2,
+  labels = paste0(round(win_ord$Taux_victoire * 100, 1), "%"),
+  cex    = 0.8,
+  adj    = 0
+)
+
+# Légende hors du graphe (à droite)
+legend(
+  x      = 0.88,
+  y      = 15,
+  legend = legende_txt,
+  bty    = "n",
+  cex    = 0.8,
+  title  = "Produits",
+  y.intersp = 1.5
+)
+```
+
+```{r}
+# Bradley Terry sur parametres pi naif
+
+# On va prendre les taux de victoires en guise de paramètres pi
+
+BT_naif <- win %>% select(Produit, Taux_victoire)   
+BT_naif <- BT_naif %>% rename(pi = Taux_victoire)
+
+BT_naif
+```
+
+```{r}
+# ---- Matrice des probabilités P(i bat j) selon BT ----
+
+n_prod <- nrow(BT_naif)
+prob_bt <- matrix(NA, nrow = n_prod, ncol = n_prod)
+
+for (i in seq_len(n_prod)) {
+  for (j in seq_len(n_prod)) {
+    if (i != j) {
+      prob_bt[i, j] <- BT_naif$pi[i] / (BT_naif$pi[i] + BT_naif$pi[j])
+    }
+  }
+}
+
+cat("Matrice BT P(i préférable à j)")
+print(prob_bt)
+```
+
+```{r}
+rownames(prob_bt) <- BT_naif$Produit
+colnames(prob_bt) <- BT_naif$Produit
+
+noms <- lettres
+rownames(prob_bt) <- noms
+colnames(prob_bt) <- noms
+
+df_long <- melt(prob_bt, varnames = c("i", "j"), value.name = "prob")
+df_long <- df_long[!is.na(df_long$prob), ]
+
+# Heatmap
+ggplot(df_long, aes(x = j, y = i, fill = prob)) +
+  geom_tile(color = "white", linewidth = 0.5) +
+  geom_text(aes(label = sprintf("%.3f", prob)), size = 3) +
+  scale_fill_gradientn(
+    colours = c('firebrick','orange','gold','palegreen','limegreen'),
+    values  = scales::rescale(c(0.30, 0.45, 0.50, 0.55, 0.70)),
+    limits  = c(0.30, 0.70),
+    name    = "P(i>j)"
+  ) +
+  scale_y_discrete(limits = rev(noms)) +
+  labs(
+    title    = "Matrice Bradley-Terry — P(i préférable à j)",
+    subtitle = "π = taux de victoire brut",
+    x        = "Produit j",
+    y        = "Produit i"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    axis.text.x  = element_text(hjust = 1),
+    plot.title   = element_text(face = "bold"),
+    legend.position = "right"
+  )
+
+print(data.frame(lettres, win$Produit))
+```
+
+```{r}
+alpha <- 0.05
+z     <- qnorm(1 - alpha / 2)   # 1.96 pour IC à 95%
+
+n_prod <- nrow(BT_naif)
+
+# Matrices de résultats
+mat_P    <- matrix(NA, n_prod, n_prod)   # P(i>j) estimée
+mat_low  <- matrix(NA, n_prod, n_prod)   # borne inférieure IC
+mat_high <- matrix(NA, n_prod, n_prod)   # borne supérieure IC
+
+for (i in seq_len(n_prod)) {
+  for (j in seq_len(n_prod)) {
+    if (i == j) next
+    
+    pi_i <- BT_naif$pi[i]
+    pi_j <- BT_naif$pi[j]
+    ni   <- win$Confrontations[win$Produit == BT_naif$Produit[i]]
+    nj   <- win$Confrontations[win$Produit == BT_naif$Produit[j]]
+    
+    # Variance de pi_i et pi_j (proportion binomiale)
+    var_i <- pi_i * (1 - pi_i) / ni
+    var_j <- pi_j * (1 - pi_j) / nj
+    
+    # P(i>j)
+    P_ij <- pi_i / (pi_i + pi_j)
+    
+    # Dérivées partielles
+    dP_dpi <- pi_j / (pi_i + pi_j)^2
+    dP_dpj <- -pi_i / (pi_i + pi_j)^2
+    
+    # Variance de P(i>j) par méthode delta
+    var_P <- dP_dpi^2 * var_i + dP_dpj^2 * var_j
+    se_P  <- sqrt(var_P)
+    
+    mat_P[i, j]    <- P_ij
+    mat_low[i, j]  <- max(0, P_ij - z * se_P)   # borne en [0,1]
+    mat_high[i, j] <- min(1, P_ij + z * se_P)
+  }
+}
+
+rownames(mat_P) <- rownames(mat_low) <- rownames(mat_high) <- noms
+colnames(mat_P) <- colnames(mat_low) <- colnames(mat_high) <- noms
+
+# cat("IC 95% de P(i>j) — borne inférieure :\n")
+# print(round(mat_low, 3))
+# cat("\nIC 95% de P(i>j) — borne supérieure :\n")
+# print(round(mat_high, 3))
+```
+
+```{r}
+# ---- Affichage combiné : "P [low ; high]" ----
+df_complet <- melt(mat_P,    varnames = c("i","j"), value.name = "P")
+df_low     <- melt(mat_low,  varnames = c("i","j"), value.name = "low")
+df_high    <- melt(mat_high, varnames = c("i","j"), value.name = "high")
+
+df_ic_full <- df_complet %>%
+  left_join(df_low,  by = c("i","j")) %>%
+  left_join(df_high, by = c("i","j")) %>%
+  filter(!is.na(P)) %>%
+  mutate(label = sprintf("%.3f\n[%.3f;%.3f]", P, low, high))
+
+ggplot(df_ic_full, aes(x = j, y = i, fill = P)) +
+  geom_tile(color = "white", linewidth = 0.5) +
+  geom_text(aes(label = label), size = 2.2, lineheight = 1.1) +
+  scale_fill_gradientn(
+    colours = c('firebrick','orange','gold','palegreen','limegreen'),
+    values  = scales::rescale(c(0.30, 0.45, 0.50, 0.55, 0.70)),
+    limits  = c(0.30, 0.70),
+    name    = "P(i>j)"
+  ) +
+  scale_y_discrete(limits = rev(noms)) +
+  labs(
+    title    = "P(i > j) avec IC 95% (méthode delta)",
+    subtitle = "π = taux de victoire brut",
+    x        = "Produit j",
+    y        = "Produit i"
+  ) +
+  theme_minimal(base_size = 10) +
+  theme(
+    plot.title      = element_text(face = "bold"),
+    legend.position = "right"
+  )
+```
+
+```{r}
+# ---- Heatmap de la largeur de l'IC ----
+mat_width <- mat_high - mat_low
+rownames(mat_width) <- noms
+colnames(mat_width) <- noms
+
+df_ic <- melt(mat_width, varnames = c("i", "j"), value.name = "ic_width")
+df_ic <- df_ic[!is.na(df_ic$ic_width), ]
+
+ggplot(df_ic, aes(x = j, y = i, fill = ic_width)) +
+  geom_tile(color = "white", linewidth = 0.5) +
+  geom_text(aes(label = sprintf("%.3f", ic_width)), size = 2.8) +
+  scale_fill_gradientn(
+    colours = c("white", "orange", "firebrick"),
+    name    = "Largeur IC"
+  ) +
+  scale_y_discrete(limits = rev(noms)) +
+  labs(
+    title    = "Incertitude sur P(i > j) — Largeur de l'IC 95%",
+    subtitle = "Méthode delta | π = taux de victoire brut",
+    x        = "Produit j",
+    y        = "Produit i"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    plot.title      = element_text(face = "bold"),
+    legend.position = "right"
+  )
+```
+
+
+
+

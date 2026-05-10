@@ -1,0 +1,25 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuXG5wcmludChkYXRhLmZyYW1lKGxldHRyZXMsIHdpbiRQcm9kdWl0KSlcbmBgYCJ9 -->
+
+```r
+
+print(data.frame(lettres, win$Produit))
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+
+print(data.frame(lettres, win$Produit))
+```"
+"1","
+<!-- rnb-frame-begin eyJtZXRhZGF0YSI6eyJjbGFzc2VzIjpbImRhdGEuZnJhbWUiXSwibnJvdyI6MTAsIm5jb2wiOjIsInN1bW1hcnkiOnsiRGVzY3JpcHRpb24iOlsiZGYgWzEwIMOXIDJdIl19fSwicmRmIjoiSDRzSUFBQUFBQUFBQm5XUzNVL0NNQlRGeS9nS05haUppYjd5NGlQTFdDbGpqeXJpUjNoWWlDNjhUalp4Y1haa0ZQSFJ2eHk5M1hiRG5OQmsyZW41N2R6YmRwMk9ab3pPS0NHa1NtbzFqVlRySUVuOStXbmNIUklDQmlFVlVpTXQ5ZjZDajg1QUtQTVVIb3JnQ3NVMWloc1VJeFMzS01ZbzdsRGNvM2hBOFZqcWNHNWVkcHpwcURld21OSHBVdHR3alVuUGNQN1RIbEREdFE5UUV5aFhXYjZQc2pUTEQ5QitTaTFqd3ZaUkR0UlNsWGYwWWtjSFFQdmM3ZlBDc2dyWUFteHkxK1NGemdVOEJNeTR5L2orNHJiQ3Bzdk1DYk9jMGkrckMrOGpXT1dIcWVWbU13cWtUTURPcGtlYlVPaE9FdnZyVUpiaXJTVGU2RmlpclVwOGszVFFjcDk1NUsyd0Q1clU5NlNudnlhUWg5bTJGR25HU3huR0FrS2F1bE9OVXJpU2xJeVR0VkFyOGJ2enQ3VjRWNWZ6RDY0dXhTSmJHRmpaYU9lYUZyU1dyVUw3eWVPTlBONEl4Q0lVQVc0bjhsNkNDQ3Y3d1djdWorRTgwdVBRbDBrb0pPNFQzSlV1WStsaGhNN2pDSjEwNTJUN0M2eVZjRGxvQXdBQSJ9 -->
+
+<div data-pagedtable=\"false\">
+  <script data-pagedtable-source type=\"application/json\">
+{\"columns\":[{\"label\":[\"lettres\"],\"name\":[1],\"type\":[\"chr\"],\"align\":[\"left\"]},{\"label\":[\"win.Produit\"],\"name\":[2],\"type\":[\"chr\"],\"align\":[\"left\"]}],\"data\":[{\"1\":\"A\",\"2\":\"2% PRD16730 -\\n90V0L10P\"},{\"1\":\"B\",\"2\":\"2% PRD16731 -\\n0V90L10P\"},{\"1\":\"C\",\"2\":\"2% PRD16732 -\\n50V0L50P\"},{\"1\":\"D\",\"2\":\"2% PRD16733 -\\n0V50L50P\"},{\"1\":\"E\",\"2\":\"2% PRD16734 -\\n0V70L30P\"},{\"1\":\"F\",\"2\":\"2% PRD16735 -\\n70V0L30P\"},{\"1\":\"G\",\"2\":\"2% PRD16736 -\\n45V45L10P\"},{\"1\":\"H\",\"2\":\"2% PRD16737 -\\n25V25L50P\"},{\"1\":\"I\",\"2\":\"2% PRD16738 -\\n35V35L30P\"},{\"1\":\"J\",\"2\":\"2% PRD16739 -\\n32V32L37P\"}],\"options\":{\"columns\":{\"min\":{},\"max\":[10],\"total\":[2]},\"rows\":{\"min\":[10],\"max\":[10],\"total\":[10]},\"pages\":{}}}
+  </script>
+</div>
+
+<!-- rnb-frame-end -->
+"

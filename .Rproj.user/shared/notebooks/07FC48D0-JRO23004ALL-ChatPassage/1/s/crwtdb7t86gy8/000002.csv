@@ -1,0 +1,20 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBBbGltZW50cyB0ZXN0w6lzXG5wcm9kdWN0cyA8LSB1bmlxdWUoZGF0YSRBTElNRU5UX0FfTElCRUxMRSlcbnByb2R1Y3RzXG5gYGAifQ== -->
+
+```r
+# Aliments testés
+products <- unique(data$ALIMENT_A_LIBELLE)
+products
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# Aliments testés
+products <- unique(data$ALIMENT_A_LIBELLE)
+products
+```"
+"1"," [1] \"2% PRD16730 -\n90V0L10P\"  \"2% PRD16731 -\n0V90L10P\"  \"2% PRD16732 -\n50V0L50P\"  \"2% PRD16733 -\n0V50L50P\" 
+ [5] \"2% PRD16734 -\n0V70L30P\"  \"2% PRD16735 -\n70V0L30P\"  \"2% PRD16736 -\n45V45L10P\" \"2% PRD16737 -\n25V25L50P\"
+ [9] \"2% PRD16738 -\n35V35L30P\" \"2% PRD16739 -\n32V32L37P\"
+"

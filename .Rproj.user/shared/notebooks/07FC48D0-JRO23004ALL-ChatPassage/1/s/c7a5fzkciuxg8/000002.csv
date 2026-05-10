@@ -1,0 +1,64 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyAtLS0tIE1hdHJpY2UgZGVzIHByb2JhYmlsaXTDqXMgUChpIGJhdCBqKSBzZWxvbiBCVCAtLS0tXG5cbm5fcHJvZCA8LSBucm93KEJUX25haWYpXG5wcm9iX2J0IDwtIG1hdHJpeChOQSwgbnJvdyA9IG5fcHJvZCwgbmNvbCA9IG5fcHJvZClcblxuZm9yIChpIGluIHNlcV9sZW4obl9wcm9kKSkge1xuICBmb3IgKGogaW4gc2VxX2xlbihuX3Byb2QpKSB7XG4gICAgaWYgKGkgIT0gaikge1xuICAgICAgcHJvYl9idFtpLCBqXSA8LSBCVF9uYWlmJHBpW2ldIC8gKEJUX25haWYkcGlbaV0gKyBCVF9uYWlmJHBpW2pdKVxuICAgIH1cbiAgfVxufVxuXG5jYXQoXCJNYXRyaWNlIEJUIFAoaSBwcsOpZsOpcmFibGUgw6AgailcIilcbmBgYCJ9 -->
+
+```r
+# ---- Matrice des probabilités P(i bat j) selon BT ----
+
+n_prod <- nrow(BT_naif)
+prob_bt <- matrix(NA, nrow = n_prod, ncol = n_prod)
+
+for (i in seq_len(n_prod)) {
+  for (j in seq_len(n_prod)) {
+    if (i != j) {
+      prob_bt[i, j] <- BT_naif$pi[i] / (BT_naif$pi[i] + BT_naif$pi[j])
+    }
+  }
+}
+
+cat(\"Matrice BT P(i préférable à j)\")
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# ---- Matrice des probabilités P(i bat j) selon BT ----
+
+n_prod <- nrow(BT_naif)
+prob_bt <- matrix(NA, nrow = n_prod, ncol = n_prod)
+
+for (i in seq_len(n_prod)) {
+  for (j in seq_len(n_prod)) {
+    if (i != j) {
+      prob_bt[i, j] <- BT_naif$pi[i] / (BT_naif$pi[i] + BT_naif$pi[j])
+    }
+  }
+}
+
+cat(\"Matrice BT P(i préférable à j)\")
+```"
+"1","Matrice BT P(i préférable à j)
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucHJpbnQocHJvYl9idClcbmBgYCJ9 -->
+
+```r
+print(prob_bt)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+print(prob_bt)
+```"
+"1","           [,1]      [,2]      [,3]      [,4]      [,5]      [,6]      [,7]      [,8]      [,9]     [,10]
+ [1,]        NA 0.5850240 0.4660172 0.5957645 0.5509403 0.4441520 0.5185902 0.5073071 0.4969711 0.4799054
+ [2,] 0.4149760        NA 0.3823529 0.5111022 0.4653155 0.3617538 0.4331436 0.4220895 0.4120377 0.3955950
+ [3,] 0.5339828 0.6176471        NA 0.6280801 0.5843391 0.4779675 0.5524405 0.5412489 0.5309666 0.5139263
+ [4,] 0.4042355 0.4888978 0.3719199        NA 0.4542837 0.3515629 0.4222722 0.4112942 0.4013210 0.3850259
+ [5,] 0.4490597 0.5346845 0.4156609 0.5457163        NA 0.3944132 0.4675269 0.4563017 0.4460640 0.4292548
+ [6,] 0.5558480 0.6382462 0.5220325 0.6484371 0.6055868        NA 0.5741304 0.5630522 0.5528548 0.5359147
+ [7,] 0.4814098 0.5668564 0.4475595 0.5777278 0.5324731 0.4258696        NA 0.4887107 0.4783857 0.4613729
+ [8,] 0.4926929 0.5779105 0.4587511 0.5887058 0.5436983 0.4369478 0.5112893        NA 0.4896649 0.4726144
+ [9,] 0.5030289 0.5879623 0.4690334 0.5986790 0.5539360 0.4471452 0.5216143 0.5103351        NA 0.4829302
+[10,] 0.5200946 0.6044050 0.4860737 0.6149741 0.5707452 0.4640853 0.5386271 0.5273856 0.5170698        NA
+"
